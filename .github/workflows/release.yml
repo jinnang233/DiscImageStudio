@@ -21,7 +21,7 @@ defaults:
 
 jobs:
   metadata:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/test/pr291-signing'
     runs-on: windows-latest
     timeout-minutes: 5
     outputs:
@@ -84,7 +84,7 @@ jobs:
           $metadata = ./packaging/Get-ReleaseMetadata.ps1 -RequireReleaseNotes
           $commit = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0) { throw 'Cannot resolve the release commit.' }
-          git merge-base --is-ancestor $commit origin/main
+          git merge-base --is-ancestor $commit origin/test/pr291-signing
           if ($LASTEXITCODE -ne 0) { throw 'Release commit must belong to origin/main.' }
           "tag=$($metadata.Tag)" >> $env:GITHUB_OUTPUT
           "commit=$commit" >> $env:GITHUB_OUTPUT
@@ -247,7 +247,7 @@ jobs:
         id: signing
         shell: bash
         env:
-          SIGNING_ENABLED: ${{ secrets.RELEASE_SIGN_KEY != '' }}
+          SIGNING_ENABLED: ${{ secrets.PR291_TEST_SIGN_KEY  != '' }}
         run:
           echo "enabled=$SIGNING_ENABLED" >> "$GITHUB_OUTPUT"
       - name: Verify release attachments
@@ -287,7 +287,7 @@ jobs:
         shell: bash
         if: ${{ steps.signing.outputs.enabled == 'true' }}
         env:
-          SIGN_PRIVATE_KEY: ${{ secrets.RELEASE_SIGN_KEY }}
+          SIGN_PRIVATE_KEY: ${{ secrets.PR291_TEST_SIGN_KEY  }}
         run: |
           set -euo pipefail
           shopt -s nullglob

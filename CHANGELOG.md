@@ -22,6 +22,16 @@
 - CD audio now uses a sliding window for delay interleaving and byte ordering, reducing per-byte work for RAW, WAV and streamed burns.
 - Added optional detached OpenPGP signatures to the GitHub Actions release workflow. When a signing key is configured, CI generates detached signatures for EXEs, archives, SHA-256 checksums, and the update manifest, and publishes the public key with the release. The existing release workflow is preserved when no signing key is configured. The in-app updater does not yet verify these signatures.
 
+## [1.8.1-alpha.291] - 2026-12-15
+
+### 中文
+
+- 测试可选 OpenPGP 发布签名。
+
+### English
+
+- Test optional OpenPGP release signing.
+
 ## [1.8.0] - 2026-12-02
 
 ### 中文
